@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from enum import Enum
+import json
 
 
 class Priority(Enum):
@@ -31,7 +32,7 @@ class TaskList:
     def by_priority(self, priority: Priority) -> list[Task]:
         return [t for t in self.tasks if t.priority == priority]
     
-    def summary(self) -> str:
+    def summary(self) -> int:
         total = len(self.tasks)
         done = sum(1 for t in self.tasks if t.done)
         return f"{done}/{total} tasks completed"
